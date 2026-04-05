@@ -1,7 +1,7 @@
 // src/context/AuthContext.jsx
 import { createContext, useContext, useState, useEffect } from "react";
 
-const BASE_URL = "http://localhost:5000/api";
+const BASE_URL = "https://poultrybriz-server.onrender.com/api";
 
 const AuthContext = createContext(null);
 

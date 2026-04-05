@@ -1,7 +1,7 @@
 // src/services/api.js
 // Central API connector — all requests go through here
 
-const BASE_URL = 'http://localhost:5000/api';
+const BASE_URL = 'https://poultrybriz-server.onrender.com/api';
 
 // ── Helper: get auth headers ──
 const authHeaders = () => ({
