@@ -1,28 +1,19 @@
 // src/services/api.js
-// Central API connector — all requests go through here
+const BASE_URL = 'https://poultrybriz-server.onrender.com/api/v1';
 
-const BASE_URL = 'https://poultrybriz-server.onrender.com/api';
-
-// ── Helper: get auth headers ──
 const authHeaders = () => ({
   'Content-Type': 'application/json',
   Authorization: `Bearer ${localStorage.getItem('token')}`,
 });
 
-// ── Helper: generic fetch wrapper ──
 const request = async (path, method = 'GET', body = null) => {
-  const options = {
-    method,
-    headers: authHeaders(),
-  };
+  const options = { method, headers: authHeaders() };
   if (body) options.body = JSON.stringify(body);
-
   const res = await fetch(`${BASE_URL}${path}`, options);
-  const data = await res.json();
-  return data;
+  return res.json();
 };
 
-// ─── AUTH ──────────────────────────────────────────────
+// ─── AUTH ─────────────────────────────────────
 export const authAPI = {
   signup: (body) =>
     fetch(`${BASE_URL}/auth/signup`, {
@@ -41,12 +32,12 @@ export const authAPI = {
   getMe: () => request('/auth/me'),
 };
 
-// ─── DASHBOARD ─────────────────────────────────────────
+// ─── DASHBOARD ────────────────────────────────
 export const dashboardAPI = {
   get: () => request('/dashboard'),
 };
 
-// ─── FLOCK PROFILE ─────────────────────────────────────
+// ─── FLOCK ────────────────────────────────────
 export const flockAPI = {
   getAll: ()         => request('/flock'),
   create: (data)     => request('/flock', 'POST', data),
@@ -54,7 +45,7 @@ export const flockAPI = {
   remove: (id)       => request(`/flock/${id}`, 'DELETE'),
 };
 
-// ─── EGG HARVEST ───────────────────────────────────────
+// ─── EGGS ─────────────────────────────────────
 export const eggAPI = {
   getAll: ()         => request('/eggs'),
   create: (data)     => request('/eggs', 'POST', data),
@@ -62,7 +53,7 @@ export const eggAPI = {
   remove: (id)       => request(`/eggs/${id}`, 'DELETE'),
 };
 
-// ─── HEALTH RECORD ─────────────────────────────────────
+// ─── HEALTH RECORD ────────────────────────────
 export const healthAPI = {
   getAll: ()         => request('/health-records'),
   create: (data)     => request('/health-records', 'POST', data),
@@ -70,7 +61,7 @@ export const healthAPI = {
   remove: (id)       => request(`/health-records/${id}`, 'DELETE'),
 };
 
-// ─── MORTALITY RECORD ──────────────────────────────────
+// ─── MORTALITY RECORD ─────────────────────────
 export const mortalityAPI = {
   getAll: ()         => request('/mortality-records'),
   create: (data)     => request('/mortality-records', 'POST', data),
@@ -78,7 +69,7 @@ export const mortalityAPI = {
   remove: (id)       => request(`/mortality-records/${id}`, 'DELETE'),
 };
 
-// ─── FEED STOCK ────────────────────────────────────────
+// ─── FEED ─────────────────────────────────────
 export const feedAPI = {
   getAll: ()         => request('/feed'),
   create: (data)     => request('/feed', 'POST', data),
@@ -86,7 +77,7 @@ export const feedAPI = {
   remove: (id)       => request(`/feed/${id}`, 'DELETE'),
 };
 
-// ─── FEED CONSUMPTION ──────────────────────────────────
+// ─── FEED CONSUMPTION ─────────────────────────
 export const feedConsumptionAPI = {
   getAll: ()         => request('/feed-consumption'),
   create: (data)     => request('/feed-consumption', 'POST', data),
@@ -94,7 +85,7 @@ export const feedConsumptionAPI = {
   remove: (id)       => request(`/feed-consumption/${id}`, 'DELETE'),
 };
 
-// ─── EQUIPMENT ─────────────────────────────────────────
+// ─── EQUIPMENT ────────────────────────────────
 export const equipmentAPI = {
   getAll: ()         => request('/equipment'),
   create: (data)     => request('/equipment', 'POST', data),
@@ -102,7 +93,7 @@ export const equipmentAPI = {
   remove: (id)       => request(`/equipment/${id}`, 'DELETE'),
 };
 
-// ─── SALES RECORD ──────────────────────────────────────
+// ─── SALES ────────────────────────────────────
 export const salesAPI = {
   getAll: ()         => request('/sales'),
   create: (data)     => request('/sales', 'POST', data),
@@ -110,18 +101,10 @@ export const salesAPI = {
   remove: (id)       => request(`/sales/${id}`, 'DELETE'),
 };
 
-// ─── EXPENSES RECORD ───────────────────────────────────
+// ─── EXPENSES ─────────────────────────────────
 export const expensesAPI = {
   getAll: ()         => request('/expenses'),
   create: (data)     => request('/expenses', 'POST', data),
   update: (id, data) => request(`/expenses/${id}`, 'PUT', data),
   remove: (id)       => request(`/expenses/${id}`, 'DELETE'),
-};
-
-// ─── TASKS ─────────────────────────────────────────────
-export const taskAPI = {
-  getAll: ()         => request('/tasks'),
-  create: (data)     => request('/tasks', 'POST', data),
-  update: (id, data) => request(`/tasks/${id}`, 'PUT', data),
-  remove: (id)       => request(`/tasks/${id}`, 'DELETE'),
 };

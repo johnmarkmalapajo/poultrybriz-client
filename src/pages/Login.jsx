@@ -3,9 +3,10 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Login.css";
 
+const BASE_URL = "https://poultrybriz-server.onrender.com/api/v1";
+
 export default function Login() {
   const navigate = useNavigate();
-
   const [form, setForm]         = useState({ email: "", password: "" });
   const [showPass, setShowPass] = useState(false);
   const [remember, setRemember] = useState(false);
@@ -18,21 +19,18 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
-
     if (!form.email.trim() || !form.password.trim()) {
       setError("Please fill in all fields.");
       return;
     }
-
     setLoading(true);
     try {
-      const res = await fetch("https://poultrybriz-server.onrender.com/api/auth/login", {
+      const res  = await fetch(`${BASE_URL}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: form.email, password: form.password }),
       });
       const data = await res.json();
-
       if (data.success) {
         localStorage.setItem("token", data.token);
         localStorage.setItem("user", JSON.stringify(data.user));
@@ -41,7 +39,7 @@ export default function Login() {
         setError(data.message || "Invalid email or password.");
       }
     } catch {
-      setError("Cannot connect to server. Make sure backend is running on port 5000.");
+      setError("Cannot connect to server. Make sure backend is running.");
     } finally {
       setLoading(false);
     }
@@ -51,35 +49,21 @@ export default function Login() {
     <div className="login-bg">
       <div className="login-card">
         <h2 className="login-title">Login</h2>
-
         <form className="login-form" onSubmit={handleSubmit} noValidate>
 
-          {/* Email */}
           <div className="login-field">
             <label className="login-label">Email</label>
-            <input
-              type="email"
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              className="login-input"
-              placeholder="you@email.com"
-              autoComplete="email"
-            />
+            <input type="email" name="email" value={form.email}
+              onChange={handleChange} className="login-input"
+              placeholder="you@email.com" autoComplete="email" />
           </div>
 
-          {/* Password */}
           <div className="login-field">
             <label className="login-label">Password</label>
             <div className="login-pass-wrap">
-              <input
-                type={showPass ? "text" : "password"}
-                name="password"
-                value={form.password}
-                onChange={handleChange}
-                className="login-input"
-                autoComplete="current-password"
-              />
+              <input type={showPass ? "text" : "password"} name="password"
+                value={form.password} onChange={handleChange}
+                className="login-input" autoComplete="current-password" />
               <span
                 className="login-eye"
                 onClick={() => setShowPass(!showPass)}
@@ -88,26 +72,18 @@ export default function Login() {
             </div>
           </div>
 
-          {/* Remember me + Forgot */}
           <div className="login-row">
             <label className="login-remember">
-              <input
-                type="checkbox"
-                checked={remember}
+              <input type="checkbox" checked={remember}
                 onChange={(e) => setRemember(e.target.checked)}
-                className="login-check"
-              />
+                className="login-check" />
               Remember me
             </label>
-            <button type="button" className="login-forgot">
-              Forgot Password?
-            </button>
+            <button type="button" className="login-forgot">Forgot Password?</button>
           </div>
 
-          {/* Error */}
           {error && <p className="login-error">{error}</p>}
 
-          {/* Submit */}
           <button type="submit" className="login-btn" disabled={loading}>
             {loading ? <span className="login-spinner" /> : "Login"}
           </button>
@@ -115,10 +91,7 @@ export default function Login() {
 
         <p className="login-signup">
           Don't have an account?{" "}
-          <span
-            className="login-signup-link"
-            onClick={() => navigate("/signup")}
-          >
+          <span className="login-signup-link" onClick={() => navigate("/signup")}>
             Create Now
           </span>
         </p>

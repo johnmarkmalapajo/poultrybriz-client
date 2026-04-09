@@ -3,12 +3,11 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Signup.css";
 
-// ── Only 2 roles ──
-const ROLES = ["Admin", "Farmer"];
+const BASE_URL = "https://poultrybriz-server.onrender.com/api/v1";
+const ROLES    = ["Admin", "Farmer"];
 
 export default function Signup() {
   const navigate = useNavigate();
-
   const [form, setForm] = useState({
     name: "", email: "", password: "", confirmPassword: "", role: "",
   });
@@ -35,20 +34,16 @@ export default function Signup() {
     if (err) { setError(err); return; }
     setError("");
     setLoading(true);
-
     try {
-      const res = await fetch("https://poultrybriz-server.onrender.com/api/auth/signup", {
+      const res  = await fetch(`${BASE_URL}/auth/signup`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name:     form.name,
-          email:    form.email,
-          password: form.password,
-          role:     form.role,
+          name: form.name, email: form.email,
+          password: form.password, role: form.role,
         }),
       });
       const data = await res.json();
-
       if (data.success) {
         localStorage.setItem("token", data.token);
         localStorage.setItem("user", JSON.stringify(data.user));
@@ -57,7 +52,7 @@ export default function Signup() {
         setError(data.message || "Registration failed. Try again.");
       }
     } catch {
-      setError("Cannot connect to server. Make sure backend is running on port 5000.");
+      setError("Cannot connect to server. Make sure backend is running.");
     } finally {
       setLoading(false);
     }
@@ -67,17 +62,14 @@ export default function Signup() {
     <div className="su-bg">
       <div className="su-card">
         <h2 className="su-title">Create Account</h2>
-
         <form className="su-form" onSubmit={handleSubmit} noValidate>
 
-          {/* Full Name */}
           <div className="su-field">
             <label className="su-label">Full Name</label>
             <input type="text" name="name" value={form.name}
               onChange={handleChange} className="su-input" autoComplete="name" />
           </div>
 
-          {/* Email */}
           <div className="su-field">
             <label className="su-label">Email</label>
             <input type="email" name="email" value={form.email}
@@ -85,7 +77,6 @@ export default function Signup() {
               placeholder="you@email.com" autoComplete="email" />
           </div>
 
-          {/* Password */}
           <div className="su-field">
             <label className="su-label">Password</label>
             <div className="su-pass-wrap">
@@ -100,7 +91,6 @@ export default function Signup() {
             </div>
           </div>
 
-          {/* Confirm Password */}
           <div className="su-field">
             <label className="su-label">Confirm Password</label>
             <div className="su-pass-wrap">
@@ -115,40 +105,33 @@ export default function Signup() {
             </div>
           </div>
 
-          {/* Role — Admin or Farmer only */}
           <div className="su-field">
             <label className="su-label">Role</label>
             <div className="su-select-wrap">
               <select name="role" value={form.role}
                 onChange={handleChange} className="su-select">
                 <option value="" disabled>Select role...</option>
-                {ROLES.map((r) => (
-                  <option key={r} value={r}>{r}</option>
-                ))}
+                {ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
               </select>
               <span className="su-chevron">∨</span>
             </div>
           </div>
 
-          {/* Role description */}
           {form.role && (
             <div style={{
               background: form.role === "Admin" ? "#e8f5e9" : "#fff3e0",
               border: `1px solid ${form.role === "Admin" ? "#a5d6a7" : "#ffcc80"}`,
-              borderRadius: "8px", padding: "8px 14px",
-              fontSize: "12px",
+              borderRadius: "8px", padding: "8px 14px", fontSize: "12px",
               color: form.role === "Admin" ? "#2e7d32" : "#e65100",
             }}>
               {form.role === "Admin"
-                ? "👑 Admin — Full access including Sales & Financial data"
-                : "🐔 Farmer — Access to Records, Inventory, and Farm operations only"}
+                ? "Admin — Full access including Sales & Financial data"
+                : "Farmer — Access to Records, Inventory, and Farm operations only"}
             </div>
           )}
 
-          {/* Error */}
           {error && <p className="su-error">{error}</p>}
 
-          {/* Submit */}
           <button type="submit" className="su-btn" disabled={loading}>
             {loading ? <span className="su-spinner" /> : "Register"}
           </button>
@@ -156,9 +139,7 @@ export default function Signup() {
 
         <p className="su-login">
           Already have an account?{" "}
-          <span className="su-login-link" onClick={() => navigate("/login")}>
-            Login
-          </span>
+          <span className="su-login-link" onClick={() => navigate("/login")}>Login</span>
         </p>
       </div>
     </div>
