@@ -7,6 +7,7 @@ import "../components/RecordTable.css";
 
 const COLUMNS = [
   { key: "date",             label: "Date",                 type: "date" },
+  { key: "batchId",          label: "Batch ID" },
   { key: "numberOfDeadHens", label: "Number of Dead Hens",  type: "number" },
   { key: "reasonCause",      label: "Reason/Cause" },
   { key: "notes",            label: "Notes",                type: "textarea" },
@@ -43,6 +44,7 @@ export default function MortalityRecord() {
   };
 
   const handleSave = async () => {
+    if (!form.batchId) return alert("Please enter Batch ID.");
     setSaving(true);
     if (editId) {
       const res = await mortalityAPI.update(editId, form);
@@ -65,8 +67,8 @@ export default function MortalityRecord() {
     <div className="rt-page">
       <Sidebar />
       <div className="rt-main">
-         <Topbar 
-         searchValue={search}
+        <Topbar
+          searchValue={search}
           onSearchChange={(e) => setSearch(e.target.value)}
           searchPlaceholder="Search Mortality..."
         />
@@ -77,7 +79,6 @@ export default function MortalityRecord() {
         </div>
         <div className="rt-toolbar">
           <button className="rt-add-btn" onClick={openAdd}>+ Add New Mortality Record</button>
-        
         </div>
         <div className="rt-table-wrap">
           <table className="rt-table">
@@ -97,7 +98,13 @@ export default function MortalityRecord() {
                 <tr key={row._id} className="rt-row" style={{ animationDelay: `${i * 60}ms` }}>
                   <td>{i + 1}</td>
                   {COLUMNS.map((c) => (
-                    <td key={c.key}>{c.key === "date" ? row.date?.split("T")[0] || "—" : row[c.key] ?? "—"}</td>
+                    <td key={c.key}>
+                      {c.key === "date"
+                        ? row.date?.split("T")[0] || "—"
+                        : c.key === "batchId"
+                        ? <strong>{row.batchId || "—"}</strong>
+                        : row[c.key] ?? "—"}
+                    </td>
                   ))}
                   <td className="rt-actions">
                     <button className="rt-btn-edit" onClick={() => openEdit(row)}>✏️</button>
@@ -108,6 +115,7 @@ export default function MortalityRecord() {
             </tbody>
           </table>
         </div>
+
         {showModal && (
           <div className="rt-overlay" onClick={() => setShowModal(false)}>
             <div className="rt-modal" onClick={(e) => e.stopPropagation()}>
@@ -117,11 +125,18 @@ export default function MortalityRecord() {
                   <div className="rt-field" key={col.key}>
                     <label>{col.label}</label>
                     {col.type === "textarea" ? (
-                      <textarea value={form[col.key] || ""} rows={3}
-                        onChange={(e) => setForm((f) => ({ ...f, [col.key]: e.target.value }))} />
+                      <textarea
+                        value={form[col.key] || ""}
+                        rows={3}
+                        onChange={(e) => setForm((f) => ({ ...f, [col.key]: e.target.value }))}
+                      />
                     ) : (
-                      <input type={col.type || "text"} value={form[col.key] || ""}
-                        onChange={(e) => setForm((f) => ({ ...f, [col.key]: e.target.value }))} />
+                      <input
+                        type={col.type || "text"}
+                        value={form[col.key] || ""}
+                        placeholder={col.key === "batchId" ? "Enter batch ID" : ""}
+                        onChange={(e) => setForm((f) => ({ ...f, [col.key]: e.target.value }))}
+                      />
                     )}
                   </div>
                 ))}

@@ -7,6 +7,7 @@ import "../components/InventoryTable.css";
 
 const COLUMNS = [
   { key: "date",            label: "Date",             type: "date" },
+  { key: "batchId",         label: "Batch ID" },
   { key: "qualityConsumed", label: "Quality Consumed" },
   { key: "notes",           label: "Notes",            type: "textarea" },
 ];
@@ -42,6 +43,7 @@ export default function FeedConsumption() {
   };
 
   const handleSave = async () => {
+    if (!form.batchId) return alert("Please enter Batch ID.");
     setSaving(true);
     if (editId) {
       const res = await feedConsumptionAPI.update(editId, form);
@@ -65,10 +67,10 @@ export default function FeedConsumption() {
       <Sidebar />
       <div className="it-main">
         <Topbar
-         searchValue={search}
+          searchValue={search}
           onSearchChange={(e) => setSearch(e.target.value)}
-          searchPlaceholder="Search Consumption..." 
-          />
+          searchPlaceholder="Search Consumption..."
+        />
         <div className="it-breadcrumb">
           <span className="it-bread-parent" onClick={() => navigate("/inventory")}>INVENTORY</span>
           <span className="it-bread-sep">›</span>
@@ -76,7 +78,6 @@ export default function FeedConsumption() {
         </div>
         <div className="it-toolbar">
           <button className="it-add-btn" onClick={openAdd}>+ Add New Consumption</button>
-          
         </div>
         <div className="it-table-wrap">
           <table className="it-table">
@@ -96,7 +97,13 @@ export default function FeedConsumption() {
                 <tr key={row._id} className="it-row" style={{ animationDelay: `${i * 60}ms` }}>
                   <td>{i + 1}</td>
                   {COLUMNS.map((c) => (
-                    <td key={c.key}>{c.key === "date" ? row.date?.split("T")[0] || "—" : row[c.key] ?? "—"}</td>
+                    <td key={c.key}>
+                      {c.key === "date"
+                        ? row.date?.split("T")[0] || "—"
+                        : c.key === "batchId"
+                        ? <strong>{row.batchId || "—"}</strong>
+                        : row[c.key] ?? "—"}
+                    </td>
                   ))}
                   <td className="it-actions">
                     <button className="it-btn-edit" onClick={() => openEdit(row)}>✏️</button>
@@ -107,6 +114,7 @@ export default function FeedConsumption() {
             </tbody>
           </table>
         </div>
+
         {showModal && (
           <div className="it-overlay" onClick={() => setShowModal(false)}>
             <div className="it-modal" onClick={(e) => e.stopPropagation()}>
@@ -116,11 +124,18 @@ export default function FeedConsumption() {
                   <div className="it-field" key={col.key}>
                     <label>{col.label}</label>
                     {col.type === "textarea" ? (
-                      <textarea value={form[col.key] || ""} rows={3}
-                        onChange={(e) => setForm((f) => ({ ...f, [col.key]: e.target.value }))} />
+                      <textarea
+                        value={form[col.key] || ""}
+                        rows={3}
+                        onChange={(e) => setForm((f) => ({ ...f, [col.key]: e.target.value }))}
+                      />
                     ) : (
-                      <input type={col.type || "text"} value={form[col.key] || ""}
-                        onChange={(e) => setForm((f) => ({ ...f, [col.key]: e.target.value }))} />
+                      <input
+                        type={col.type || "text"}
+                        value={form[col.key] || ""}
+                        placeholder={col.key === "batchId" ? "Enter batch ID" : ""}
+                        onChange={(e) => setForm((f) => ({ ...f, [col.key]: e.target.value }))}
+                      />
                     )}
                   </div>
                 ))}

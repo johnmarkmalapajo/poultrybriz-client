@@ -7,6 +7,7 @@ import "../components/RecordTable.css";
 
 const COLUMNS = [
   { key: "date",                  label: "Date",              type: "date" },
+  { key: "batchId",               label: "Batch ID" },
   { key: "noOfBirds",             label: "Number of Birds",   type: "number" },
   { key: "nameOfVaccine",         label: "Vaccine/Drug" },
   { key: "targetAge",             label: "Target Age" },
@@ -46,6 +47,7 @@ export default function HealthRecord() {
   };
 
   const handleSave = async () => {
+    if (!form.batchId) return alert("Please enter Batch ID.");
     setSaving(true);
     if (editId) {
       const res = await healthAPI.update(editId, form);
@@ -69,10 +71,10 @@ export default function HealthRecord() {
       <Sidebar />
       <div className="rt-main">
         <Topbar
-         searchValue={search}
+          searchValue={search}
           onSearchChange={(e) => setSearch(e.target.value)}
           searchPlaceholder="Search Health..."
-           />
+        />
         <div className="rt-breadcrumb">
           <span className="rt-bread-parent" onClick={() => navigate("/records")}>RECORDS</span>
           <span className="rt-bread-sep">›</span>
@@ -80,7 +82,6 @@ export default function HealthRecord() {
         </div>
         <div className="rt-toolbar">
           <button className="rt-add-btn" onClick={openAdd}>+ Add New Health Record</button>
-          
         </div>
         <div className="rt-table-wrap">
           <table className="rt-table">
@@ -100,7 +101,13 @@ export default function HealthRecord() {
                 <tr key={row._id} className="rt-row" style={{ animationDelay: `${i * 60}ms` }}>
                   <td>{i + 1}</td>
                   {COLUMNS.map((c) => (
-                    <td key={c.key}>{c.key === "date" ? row.date?.split("T")[0] || "—" : row[c.key] ?? "—"}</td>
+                    <td key={c.key}>
+                      {c.key === "date"
+                        ? row.date?.split("T")[0] || "—"
+                        : c.key === "batchId"
+                        ? <strong>{row.batchId || "—"}</strong>
+                        : row[c.key] ?? "—"}
+                    </td>
                   ))}
                   <td className="rt-actions">
                     <button className="rt-btn-edit" onClick={() => openEdit(row)}>✏️</button>
@@ -111,6 +118,7 @@ export default function HealthRecord() {
             </tbody>
           </table>
         </div>
+
         {showModal && (
           <div className="rt-overlay" onClick={() => setShowModal(false)}>
             <div className="rt-modal" onClick={(e) => e.stopPropagation()}>
@@ -119,8 +127,12 @@ export default function HealthRecord() {
                 {COLUMNS.map((col) => (
                   <div className="rt-field" key={col.key}>
                     <label>{col.label}</label>
-                    <input type={col.type || "text"} value={form[col.key] || ""}
-                      onChange={(e) => setForm((f) => ({ ...f, [col.key]: e.target.value }))} />
+                    <input
+                      type={col.type || "text"}
+                      value={form[col.key] || ""}
+                      placeholder={col.key === "batchId" ? "Enter batch ID" : ""}
+                      onChange={(e) => setForm((f) => ({ ...f, [col.key]: e.target.value }))}
+                    />
                   </div>
                 ))}
               </div>
