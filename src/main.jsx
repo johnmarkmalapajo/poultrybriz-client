@@ -16,6 +16,7 @@ import FeedInventory from "./pages/FeedInventory"
 import FeedConsumption from "./pages/FeedConsumption"
 import EquipmentRecord from "./pages/EquipmentRecord"
 import ExpensesRecord from "./pages/ExpensesRecord"
+import Profile from "./pages/Profile"
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 
@@ -27,6 +28,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/profile" element={<Profile />} />
         <Route path="/records" element={<Records />} />
         <Route path="/records/flock" element={<FlockProfile />} />
         <Route path="/records/egg" element={<EggRecord />} />

@@ -130,3 +130,79 @@
   width: auto;
   border-radius: 8px;
 }
+
+/* ── Logout Modal ── */
+.logout-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.logout-modal {
+  background: #FFFDF6;
+  border-radius: 12px;
+  padding: 32px 28px 24px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+  font-family: 'Poppins', sans-serif;
+}
+
+.logout-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.logout-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #47321C;
+  margin: 0 0 10px;
+  letter-spacing: 1px;
+}
+
+.logout-message {
+  font-size: 13px;
+  color: #47321C;
+  font-weight: 500;
+  margin: 0 0 24px;
+  line-height: 1.5;
+}
+
+.logout-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.logout-btn-cancel {
+  flex: 1;
+  padding: 10px 20px;
+  border: 2px solid #fff;
+  border-radius: 30px;
+  color: #47321C;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+
+.logout-btn-confirm {
+  flex: 1;
+  padding: 10px 20px;
+  border: 2px solid #F6CF55;
+  border-radius: 30px;
+  background: #F6CF55;
+  color: #47321C;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
