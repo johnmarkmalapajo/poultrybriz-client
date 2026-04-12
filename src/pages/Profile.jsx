@@ -15,9 +15,14 @@ export default function Profile() {
     const fetchUser = async () => {
       try {
         const res = await authAPI.getMe();
-        if (res.success) setUser(res.data);
-        else setError("Failed to load profile.");
-      } catch {
+        // getMe returns { success: true, user: {...} }
+        if (res?.success && res?.user) {
+          setUser(res.user);
+        } else {
+          setError("Failed to load profile.");
+        }
+      } catch (err) {
+        console.error("Profile fetch error:", err);
         setError("Cannot connect to server.");
       } finally {
         setLoading(false);
@@ -39,9 +44,9 @@ export default function Profile() {
     <div className="profile-page">
       <Sidebar />
       <div className="profile-main">
-        <Topbar searchPlaceholder="Search..." />
 
         <div className="profile-breadcrumb">
+        
           <span className="profile-bread-current">PROFILE</span>
         </div>
 
@@ -55,11 +60,11 @@ export default function Profile() {
               {/* Avatar + Name Header */}
               <div className="profile-header">
                 <div className="profile-avatar">
-                  {user?.name?.charAt(0).toUpperCase() || "U"}
+                  {user?.name?.charAt(0).toUpperCase() || "?"}
                 </div>
                 <div className="profile-header-info">
                   <h1 className="profile-name">{user?.name || "—"}</h1>
-                  <span className={`profile-role-badge ${user?.role?.toLowerCase()}`}>
+                  <span className={`profile-role-badge ${user?.role?.toLowerCase() || ""}`}>
                     {user?.role || "—"}
                   </span>
                 </div>
